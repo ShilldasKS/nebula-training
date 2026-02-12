@@ -1,0 +1,16 @@
+NEBULA INNOVATIONS - IT & SECURITY SETUP
+
+1. WI-FI ACCESS
+- Network Name: Nebula_HSR_5G
+- Password: "LaunchToTheStars2026!" (Do not share with guests. Use 'Nebula_Guest' for visitors).
+
+2. HARDWARE
+- Developers: MacBook Pro M2 (16GB/512GB).
+- Sales/HR: Dell XPS 13.
+- If your laptop is lost/stolen, report it to it-support@nebula.in within 2 hours.
+
+3. SOFTWARE REQUESTS
+- We use Slack for communication.
+- Jira for project management.
+- Notion for documentation.
+- Do not install unauthorized software (torrents, games) on company machines.

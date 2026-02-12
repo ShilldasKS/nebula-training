@@ -1,0 +1,18 @@
+NEBULA INNOVATIONS - SOCIAL MEDIA CRISIS PROTOCOLS
+
+1. DEFINITION OF A CRISIS
+- A "Crisis" is defined as: Negative sentiment on a client account exceeding 50 comments/hour, or a major PR error (e.g., posting from the wrong account).
+
+2. THE "D.D.R." PROTOCOL
+- DETECT: Monitor Sprout Social listening alerts. If sentiment drops below 40%, flag it.
+- DRAFT: Do NOT reply immediately. Draft a response in the private Slack channel #war-room.
+- RESPOND: Wait for Head of Strategy approval.
+    - If it's a troll: Do not feed. Ignore/Hide.
+    - If it's a legitimate service failure: Acknowledge, Apologize, Act.
+
+3. SECURITY LOCKDOWN
+- In case of account hacking:
+    1. Immediately change passwords using 1Password.
+    2. Revoke access to all third-party apps.
+    3. Notify the client Point of Contact via phone call (not email).
+    4. Report incident to internal IT at it-support@nebula.in[cite: 15].

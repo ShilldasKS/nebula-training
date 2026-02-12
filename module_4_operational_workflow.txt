@@ -1,0 +1,17 @@
+NEBULA INNOVATIONS - CONTENT WORKFLOW & TOOLS
+
+1. THE TOOL STACK
+- Content Scheduling: Buffer (for generic posts), Sprout Social (for enterprise clients).
+- Design: Canva Pro for quick edits; Adobe Creative Cloud for campaign assets.
+- Project Management: Jira. All content requests must have a Jira Ticket ID before creation.
+
+2. THE "4-EYES" APPROVAL POLICY
+- No post goes live without a second pair of eyes.
+- Step 1: Drafter creates copy/visuals in Notion.
+- Step 2: Tagg the "Reviewer" (Senior Manager).
+- Step 3: Reviewer checks for Brand Voice compliance and typos.
+- Step 4: Only the Reviewer has the authority to click "Schedule."
+
+3. WORKING HOURS & RESPONSE TIME
+- Community Management (replying to comments) must happen within working hours (10:00 AM - 7:00 PM IST)[cite: 1].
+- Weekend Coverage: Rotational. If you are on "Weekend Watch," you are entitled to a Compensatory Off (Comp-off) the following week.

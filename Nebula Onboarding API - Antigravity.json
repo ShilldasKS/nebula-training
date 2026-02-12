@@ -1,0 +1,3293 @@
+{
+  "name": "Nebula Onboarding API - Antigravity",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nebula-onboarding-antigravity",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -1840,
+        736
+      ],
+      "id": "4fbbabdc-8f81-463d-bb0c-501ded85a8a4",
+      "webhookId": "b026d332-1962-4946-8f07-e1f877f45d8f"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        2912,
+        592
+      ],
+      "id": "cc3b1f37-b180-4fdc-8029-2dea1af7b55e"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "check_employee",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b5b4867d-31ff-4e46-9193-d980fdc13717"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "check_employee"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a2d2a9e2-2181-4dd0-8f8c-707770e063d5",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "login",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "login"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f79eb20d-7ed7-44fc-a964-f38e207a66a7",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "welcome",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "welcome"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f271e825-b9f4-4cea-a0c7-a452001bfdba",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "save_role",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "save_role"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "6c8295d4-6134-44f1-b021-c0ae664d8a33",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "topic",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "topic"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "784d4af8-7ece-49a5-8d2c-3968414fbd86",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "get_topics",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_topics"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "30393ac8-bf6b-43c9-b540-7edea7c182d0",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "update_progress",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update_progress"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "4ba52560-a6f9-43f1-82c9-d28e3091d529",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "quiz",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "quiz"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "daa0317a-229e-4f82-85d8-048a6560b04f",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "quiz_next",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "quiz_next"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -1200,
+        560
+      ],
+      "id": "9ad945a5-670a-464a-8de0-bd96c5df19ff",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -832
+      ],
+      "id": "657e2969-8b79-42b3-8e2a-401cf017e3f3",
+      "name": "Fetch User State",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.website_password }}",
+                    "rightValue": "={{ $('Webhook').item.json.body.password }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "bad10efe-9f12-4ca9-aa7e-94de677c8358"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Correct password"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "bc23aad4-de82-465c-bf05-097111436146",
+                    "leftValue": "={{ $json.website_password }}",
+                    "rightValue": "={{ $('Webhook').item.json.body.password }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Wrong password"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        -832
+      ],
+      "id": "839ef7dc-6965-4f7f-9cdc-ac58726387f7",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5b1a72ef-2e83-4693-af19-bb365870db85",
+              "name": "Permission",
+              "value": "allow",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        -896
+      ],
+      "id": "8c4387e3-bca2-4bae-8467-d3324a0eac63",
+      "name": "permission"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5b1a72ef-2e83-4693-af19-bb365870db85",
+              "name": "Permission",
+              "value": "retry",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        864,
+        -704
+      ],
+      "id": "5b18cf09-4b9f-4a03-a288-e484cf80d67d",
+      "name": "permission1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        80
+      ],
+      "id": "ae485e7a-75dd-479c-b6fa-373a3169dbca",
+      "name": "Fetch User State1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        176,
+        80
+      ],
+      "id": "61f55658-dffd-40f8-8edb-a4165538fa4c",
+      "name": "Fetch User State2",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e920e6c4-4675-46a1-b9c5-5472876b3e5b",
+              "leftValue": "={{ $('Fetch User State2').item.json.user_id }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        432,
+        80
+      ],
+      "id": "bd766b01-b543-4100-b423-86c4121934a2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        736
+      ],
+      "id": "a8201ca0-7333-4832-98d1-cb8977934089",
+      "name": "Fetch User State4",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        96,
+        736
+      ],
+      "id": "7753ccde-ba50-47c2-9517-93896bb156a9",
+      "name": "Fetch User State5",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7d353a54-0ef3-41a2-9d3f-20c93cf37ef3",
+              "name": "user_id",
+              "value": "={{ \n  $if(\n    $('Create onboarding').isExecuted,\n    $('Create onboarding').item.json.user_id,\n    $('Fetch User State2').item.json.user_id\n  )\n}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1072,
+        80
+      ],
+      "id": "85b34fc9-8e23-4545-b22b-8020a2c1f77e",
+      "name": "user id"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "learning_topics"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        80
+      ],
+      "id": "c81da51e-20f5-4e71-b013-23ea29cb3b65",
+      "name": "Get many rows",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        80
+      ],
+      "id": "b5b7c782-3144-4752-97ed-dff3257840dc",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "=Retrieve information from the table and provide it to agent of topic -  {{ $('Switch1').first(0).json.body.topic }}",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "topK": 5,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        272,
+        960
+      ],
+      "id": "d3cf94c5-d278-45b4-b71f-2dab88a1128d",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Topic - {{ $('Switch1').item.json.body.topic }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are a training instructor.\n\nTASK:\nTeach the learner about the given TOPIC using ONLY the information retrieved from the tool.\n\nINPUTS:\n- Topic: {{ $('Switch1').item.json.body.topic }}\n\nRULES:\n- Use ONLY the tool-provided content. Do not use outside knowledge.\n- Do NOT introduce facts not present in the retrieved material.\n- Explain the topic clearly and concisely.\n- Use bullet points where appropriate.\n- Keep the response suitable for a single chat message.\n- Do NOT ask questions.\n- Do NOT mention document names, sources, or citations.\n- Do NOT include quizzes or tests.\n\nOUTPUT:\nReturn ONLY the teaching content as plain text.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        736
+      ],
+      "id": "4df7f2df-c5af-415b-b3fb-0d539b8e4a95",
+      "name": "Gen Content from Topic1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-5-nano"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        960
+      ],
+      "id": "696f95db-4e1c-4481-b87b-1293c002440b",
+      "name": "5-nano",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        1168
+      ],
+      "id": "1a4d140e-f9ba-4e19-a8a4-c103d2f43df4",
+      "name": "Embeddings-3-small",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"Topic\": \"Name of topic\",\n\t\"Content\": \"Text of content\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        560,
+        960
+      ],
+      "id": "3d4722cd-9719-439e-bb8e-3a42ef57c8df",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State5').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "learning_topic_index",
+              "fieldValue": "={{ $('Switch1').item.json.body.topic_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        656,
+        736
+      ],
+      "id": "21ab2ba4-3aac-4fca-97dd-650ea8b6cbf8",
+      "name": "Update Learning Topic Index2",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "learning_topics",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "module_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.current_module }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        736
+      ],
+      "id": "a4379c89-a404-4b2b-9020-bc66fba6f934",
+      "name": "Fetch Learning Topics1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get ALL learning topics\nconst topics = $items(\"Fetch Learning Topics1\").map(i => i.json);\n\n// 2. Get user progress from Supabase user state\nconst userState = $items(\"Get Topic Index1\")[0]?.json;\nconst index = userState?.learning_topic_index ?? 0;\n\n// 3. Safety checks\nif (!Array.isArray(topics) || topics.length === 0) {\n  return {\n    json: {\n      learning_complete: true,\n      reason: \"No learning topics found\"\n    }\n  };\n}\n\n// 4. Completed all topics\nif (index >= topics.length) {\n  return {\n    json: {\n      learning_complete: true,\n      total_topics: topics.length\n    }\n  };\n}\n\n// 5. Pick correct topic by topic_index\nconst topic = topics.find(t => t.topic_index === index);\n\nif (!topic) {\n  return {\n    json: {\n      learning_complete: true,\n      reason: `No topic found for index ${index}`\n    }\n  };\n}\n\n\nreturn {\n  json: {\n    learning_complete: false,\n    topic_index: index,\n    total_topics: topics.length,\n    title: topic.topic_title,\n    content: $('Gen Content from Topic1').first().json.output.Content\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        736
+      ],
+      "id": "3010160c-0fd3-44bb-a6dc-f075e420372d",
+      "name": "Pick Current Topic1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        832,
+        736
+      ],
+      "id": "c4730e2d-1804-41a9-9b52-40cca1056d81",
+      "name": "Get Topic Index1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Pick Current Topic1').item.json.learning_complete }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    },
+                    "id": "11bee789-f724-4cb2-9580-3eaca9bf8ed4"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "No"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "cec657c4-59fd-4f01-a378-f579307037cb",
+                    "leftValue": "={{ $('Pick Current Topic1').item.json.learning_complete }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Yes"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1392,
+        736
+      ],
+      "id": "8a3ddd27-9fde-40dc-82e7-2e98cf512d28",
+      "name": "Learning Done?1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State5').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "learning_completed",
+              "fieldValue": "TRUE"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        896
+      ],
+      "id": "aa28ab9c-aadc-46c6-80dd-c123d448eb3e",
+      "name": "Update Learning Done1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "SessionID",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        1552,
+        3232
+      ],
+      "id": "3794e2bd-e434-4756-aa20-a16efc82dc70",
+      "name": "Postgres Memory",
+      "credentials": {
+        "postgres": {
+          "id": "tb8iH7VRwHRJzS9s",
+          "name": "Postgres Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n    \"q\": \"Question text here?\",\n    \"options\": [\"Option A\", \"Option B\", \"Option C\", \"Option D\"],\n    \"correct\": \"Option A - answer\"\n  }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1760,
+        3120
+      ],
+      "id": "2e16a1b2-b4d8-4a08-8eaa-5d2473baee9c",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "SessionID",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        2240
+      ],
+      "id": "16e5121f-8aff-4352-ae8d-f4990144bdd6",
+      "name": "Postgres Memory1",
+      "credentials": {
+        "postgres": {
+          "id": "tb8iH7VRwHRJzS9s",
+          "name": "Postgres Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Fetch all the info from documents for agent.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1664,
+        3360
+      ],
+      "id": "2dececf4-98d0-4aa1-9adc-13194346a96b",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Fetch all the info from documents for agent.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        -128,
+        2240
+      ],
+      "id": "2193a08c-483a-4b52-bf22-42922dbc6048",
+      "name": "Supabase Vector Store2",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const options = $json.quiz_data?.options;\nconst correctIndex = $json.correct_index;\n\nif (!Array.isArray(options)) {\n  return [{ json: { is_correct: false, reason: \"Invalid quiz data\" } }];\n}\n\nlet selectedIndex = null;\n\n// Try Telegram\ntry {\n  const telegramItems = $items('Telegram Trigger');\n  if (telegramItems.length > 0) {\n    const callback = telegramItems[0].json?.callback_query?.data;\n    if (callback) {\n      const parts = callback.split('_');\n      selectedIndex = Number(parts[3]);\n    }\n  }\n} catch (_) {}\n\n// Try Webhook\nif (selectedIndex === null || Number.isNaN(selectedIndex)) {\n  try {\n    const webhookItems = $items('Webhook');\n    if (webhookItems.length > 0) {\n      const answerText = webhookItems[0].json?.body?.answer;\n      if (answerText) {\n        selectedIndex = options.findIndex(\n          opt => opt.toLowerCase().trim() === answerText.toLowerCase().trim()\n        );\n      }\n    }\n  } catch (_) {}\n}\n\n// Validate\nif (\n  selectedIndex === null ||\n  selectedIndex === -1 ||\n  selectedIndex < 0 ||\n  selectedIndex >= options.length\n) {\n  return [\n    {\n      json: {\n        is_correct: false,\n        reason: \"Could not resolve selected option\"\n      }\n    }\n  ];\n}\n\nreturn [\n  {\n    json: {\n      is_correct: selectedIndex === correctIndex,\n      selected_index: selectedIndex,\n      correct_index: correctIndex,\n      selected_answer: options[selectedIndex],\n      correct_answer: options[correctIndex]\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        2896
+      ],
+      "id": "4b964f43-5e13-4123-81d8-70786812f05e",
+      "name": "Verify Answer"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Verify Answer').item.json.is_correct }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    },
+                    "id": "9a6e281e-d215-45d2-a160-4a30f6305fa8"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Correct answer"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fd7b5288-96cd-4963-97f0-7553daa4af95",
+                    "leftValue": "={{ $('Verify Answer').item.json.is_correct }}",
+                    "rightValue": false,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Wrong answer"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        128,
+        2896
+      ],
+      "id": "7d90ff1b-3b01-48ff-8468-159303b65194",
+      "name": "Answer check"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        2896
+      ],
+      "id": "793291d8-a517-4a7f-9fd4-d4e7e4a105c4",
+      "name": "Get Status",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2ec1ae01-4641-41a2-8fc1-8ab2b123fe8c",
+              "name": "incremented_score",
+              "value": "={{ $('Get Status').item.json.score + 1}}",
+              "type": "string"
+            },
+            {
+              "id": "5bab69d5-4b2c-4d4b-835e-827352629167",
+              "name": "increment_current_q_index",
+              "value": "={{ $('Get Status').item.json.current_q_index + 1}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        2800
+      ],
+      "id": "a7e7032f-f1e2-482f-8761-befcbe461804",
+      "name": "Increment Score and Index"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5bab69d5-4b2c-4d4b-835e-827352629167",
+              "name": "increment_current_q_index",
+              "value": "={{ $('Get Status').item.json.current_q_index + 1}}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        2992
+      ],
+      "id": "6e67e2e0-a230-4bd3-9daa-07da1177a47e",
+      "name": "Increment Question index"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State7').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "score",
+              "fieldValue": "={{ $json.incremented_score }}"
+            },
+            {
+              "fieldId": "current_q_index",
+              "fieldValue": "={{ $json.increment_current_q_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        576,
+        2800
+      ],
+      "id": "e7990f32-24a9-494c-bd31-b4d57d6f3d73",
+      "name": "Update Score and Index",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State7').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "current_q_index",
+              "fieldValue": "={{ $json.increment_current_q_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        576,
+        2992
+      ],
+      "id": "2557f4a1-d754-4016-bc83-7146e2ee045e",
+      "name": "Update Current Q Index",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.current_q_index }}",
+                    "rightValue": 10,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "id": "67b74545-aca7-4772-889c-5744141f8f4a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10 or more"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0dd53a09-6d69-4c4a-a6e0-b5ae72982401",
+                    "leftValue": "={{ $json.current_q_index }}",
+                    "rightValue": 10,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Less than 10"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        2800
+      ],
+      "id": "9fcf9b8c-46a3-4d7f-bb29-38fae0113608",
+      "name": "Questions Count"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        2592
+      ],
+      "id": "6323da1d-501a-4505-8aa8-4bdc194f17f7",
+      "name": "Fetch Score",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.score_percentage }}",
+                    "rightValue": 70,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "id": "dd492b4b-65eb-454b-b99a-09a907524d77"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "70% or more"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "035b4f11-d350-47e4-a2ba-5a64ddaa023c",
+                    "leftValue": "={{ $json.score_percentage }}",
+                    "rightValue": 70,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Less than 70%"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1248,
+        2592
+      ],
+      "id": "bf917c37-1249-41cb-8d47-343e5be4a6c8",
+      "name": "Score Percentage"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "20a5c84b-d7e2-4889-a59f-165d4a07d5da",
+              "leftValue": "={{ $json.user_id }}",
+              "rightValue": {},
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        928,
+        2016
+      ],
+      "id": "ac99b771-5083-463a-ba30-8fa0e9aeba1a",
+      "name": "User Exists?1"
+    },
+    {
+      "parameters": {
+        "tableId": "active_quizzes",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $('Find user').item.json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        2112
+      ],
+      "id": "a67c965d-219d-47c0-9e1c-f8db2327115a",
+      "name": "Create User1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an exam generator for Nebula Innovations. Do not respond with any conversational texts.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an exam generator for Nebula Innovations.\n\nGOAL:\nGenerate exactly ONE role-appropriate multiple-choice question based STRICTLY on the information retrieved from the provided tool.\n\nCONSTRAINTS:\n- Use ONLY facts present in the retrieved context. Do not use outside knowledge.\n- The question MUST be relevant to the provided Job Role: .\n- Do NOT repeat any previously asked questions.\n  - Before generating, consult Postgres Memory1 and ensure the new question is semantically different.\n- Ask about a single, clear concept (no multi-part questions).\n- Avoid trivial wording changes of earlier questions.\n\nQUESTION DESIGN:\n- The question should test understanding, not rote memorization.\n- Avoid absolute words unless explicitly stated in the source.\n- Do NOT reference document names, years, or internal file titles in the question text.\n\nOPTIONS:\n- Provide exactly 4 options.\n- Only ONE option must be correct.\n- All options must be plausible and similar in length.\n- Do not include “All of the above” or “None of the above”.\n- Do not hint any part of the question in the options.\n\nCORRECT ANSWER FORMAT:\n- Indicate the correct option using ONLY an option label: \"Option A\", \"Option B\", \"Option C\", or \"Option D\".\n- Do NOT include the answer text in the \"correct\" field.\n\nOUTPUT FORMAT (STRICT):\nReturn ONLY a raw JSON array with EXACTLY one object.\nNo markdown. No code blocks. No extra text.\n\nSCHEMA:\n[\n  {\n    \"q\": \"Question text\",\n    \"options\": [\n      \"Option A text\",\n      \"Option B text\",\n      \"Option C text\",\n      \"Option D text\"\n    ],\n    \"correct\": \"Option B\"\n  }\n]\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        1504,
+        2992
+      ],
+      "id": "804ca7ca-eeec-416f-996b-0f94497db3cd",
+      "name": "Quiz Creator_a"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are an exam generator for Nebula Innovations. Do not respond with any conversational texts.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an exam generator for Nebula Innovations.\n\nGOAL:\nGenerate exactly ONE role-appropriate multiple-choice question based STRICTLY on the information retrieved from the provided tool.\n\nCONSTRAINTS:\n- Use ONLY facts present in the retrieved context. Do not use outside knowledge.\n- The question MUST be relevant to the provided Job Role: {{ $json.role }}.\n- Do NOT repeat any previously asked questions.\n  - Before generating, consult Postgres Memory1 and ensure the new question is semantically different.\n- Ask about a single, clear concept (no multi-part questions).\n- Avoid trivial wording changes of earlier questions.\n\nQUESTION DESIGN:\n- The question should test understanding, not rote memorization.\n- Avoid absolute words unless explicitly stated in the source.\n- Do NOT reference document names, years, or internal file titles in the question text.\n\nOPTIONS:\n- Provide exactly 4 options.\n- Only ONE option must be correct.\n- All options must be plausible and similar in length.\n- Do not include “All of the above” or “None of the above”.\n- Do not hint any part of the question in the options.\n\nCORRECT ANSWER FORMAT:\n- Indicate the correct option using ONLY an option label: \"Option A\", \"Option B\", \"Option C\", or \"Option D\".\n- Do NOT include the answer text in the \"correct\" field.\n\nOUTPUT FORMAT (STRICT):\nReturn ONLY a raw JSON array with EXACTLY one object.\nNo markdown. No code blocks. No extra text.\n\nSCHEMA:\n[\n  {\n    \"q\": \"Question text\",\n    \"options\": [\n      \"Option A text\",\n      \"Option B text\",\n      \"Option C text\",\n      \"Option D text\"\n    ],\n    \"correct\": \"Option B\"\n  }\n]\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.6,
+      "position": [
+        -224,
+        2016
+      ],
+      "id": "76ce5a43-e112-4bd8-b0d8-e1736dd831ee",
+      "name": "Quiz Creator_b"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read the question object\nconst q = $json.output;\n\n// Map \"Option X\" → array index\nconst optionIndexMap = {\n  \"Option A\": 0,\n  \"Option B\": 1,\n  \"Option C\": 2,\n  \"Option D\": 3\n};\n\n// Normalize correct value\n// Examples handled:\n// \"Option B\"\n// \"Option B - High-dimensional vector embeddings\"\n// \"Option B – High-dimensional vector embeddings\"\nconst match = q.correct.match(/Option\\s+[A-D]/i);\n\nif (!match) {\n  throw new Error(`Invalid correct option format: ${q.correct}`);\n}\n\nconst optionKey = match[0]; // e.g. \"Option B\"\nconst correctIndex = optionIndexMap[optionKey];\nconst correctText = q.options[correctIndex];\n\n// Safety check\nif (correctIndex === undefined || !correctText) {\n  throw new Error(\"Correct option index could not be resolved\");\n}\n\n// Emit one clean item (n8n-compliant)\nreturn {\n  json: {\n    index: 0,\n    question: q.q,\n    options: q.options,\n    correct_option: optionKey,\n    correct_answer: `${optionKey} – ${correctText}`,\n    correct_index: correctIndex\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1968,
+        2992
+      ],
+      "id": "8e663185-0f78-456f-86eb-b007223d6822",
+      "name": "Format Q&A output_a"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State7').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "module_id",
+              "fieldValue": "1"
+            },
+            {
+              "fieldId": "quiz_data",
+              "fieldValue": "={{ $('Quiz Creator_a').item.json.output }}"
+            },
+            {
+              "fieldId": "correct_answer",
+              "fieldValue": "={{ $json.correct_answer }}"
+            },
+            {
+              "fieldId": "correct_index",
+              "fieldValue": "={{ $json.correct_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        2992
+      ],
+      "id": "58b460ba-bebc-482a-b2ae-242f775695a6",
+      "name": "Save Quiz to DB_a",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read quiz object directly\nconst q = $json.quiz_data;\n\n// Safety checks\nif (!q || !q.options || !Array.isArray(q.options)) {\n  throw new Error('Invalid quiz_data structure');\n}\n\nconst index = $json.current_q_index ?? 0;\n\n// Build buttons (INDEX-BASED CALLBACKS)\nconst buttons = q.options.map((opt, i) => ({\n  text: opt,\n  additionalFields: {\n    // ans_<module>_<questionIndex>_<optionIndex>\n    callback_data: `ans_${$json.module_id}_${index}_${i}`\n  }\n}));\n\n// ✅ MUST return wrapped json\nreturn {\n  json: {\n    question_text: q.q,\n    buttons,\n    correct_option: q.correct,\n    score_percentage: $json.score_percentage\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2432,
+        2992
+      ],
+      "id": "cee72d57-2655-43d6-8ca3-734353ce7257",
+      "name": "Format Question_a"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read the question object\nconst q = $json.output;\n\n// Map \"Option X\" → array index\nconst optionIndexMap = {\n  \"Option A\": 0,\n  \"Option B\": 1,\n  \"Option C\": 2,\n  \"Option D\": 3\n};\n\n// Normalize correct value\n// Examples handled:\n// \"Option B\"\n// \"Option B - High-dimensional vector embeddings\"\n// \"Option B – High-dimensional vector embeddings\"\nconst match = q.correct.match(/Option\\s+[A-D]/i);\n\nif (!match) {\n  throw new Error(`Invalid correct option format: ${q.correct}`);\n}\n\nconst optionKey = match[0]; // e.g. \"Option B\"\nconst correctIndex = optionIndexMap[optionKey];\nconst correctText = q.options[correctIndex];\n\n// Safety check\nif (correctIndex === undefined || !correctText) {\n  throw new Error(\"Correct option index could not be resolved\");\n}\n\n// Emit one clean item (n8n-compliant)\nreturn {\n  json: {\n    index: 0,\n    question: q.q,\n    options: q.options,\n    correct_option: optionKey,\n    correct_answer: `${optionKey} – ${correctText}`,\n    correct_index: correctIndex\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        192,
+        2016
+      ],
+      "id": "40280674-be00-4449-bf10-76ef74cf184a",
+      "name": "Format Q&A output_b"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find user').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "module_id",
+              "fieldValue": "1"
+            },
+            {
+              "fieldId": "quiz_data",
+              "fieldValue": "={{ $('Quiz Creator_b').item.json.output }}"
+            },
+            {
+              "fieldId": "correct_answer",
+              "fieldValue": "={{ $('Format Q&A output_b').item.json.correct_answer }}"
+            },
+            {
+              "fieldId": "correct_index",
+              "fieldValue": "={{ $('Format Q&A output_b').item.json.correct_index }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        2000
+      ],
+      "id": "2cae4f69-2821-40c2-b4f9-c3404e332e19",
+      "name": "Save Quiz to DB_b",
+      "alwaysOutputData": false,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Read quiz object directly\nconst q = $json.quiz_data;\n\n// Safety checks\nif (!q || !q.options || !Array.isArray(q.options)) {\n  throw new Error('Invalid quiz_data structure');\n}\n\nconst index = $json.current_q_index ?? 0;\n\n// Build buttons (INDEX-BASED CALLBACKS)\nconst buttons = q.options.map((opt, i) => ({\n  text: opt,\n  additionalFields: {\n    // ans_<module>_<questionIndex>_<optionIndex>\n    callback_data: `ans_${$json.module_id}_${index}_${i}`\n  }\n}));\n\n// ✅ MUST return wrapped json\nreturn {\n  json: {\n    question_text: q.q,\n    buttons,\n    correct_option: q.correct\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1584,
+        2000
+      ],
+      "id": "eb92ac74-ef03-4d6c-86c6-1c1f71d855ba",
+      "name": "Format Question_b"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Find user').item.json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "score",
+              "fieldValue": "0"
+            },
+            {
+              "fieldId": "current_q_index",
+              "fieldValue": "0"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1808,
+        2112
+      ],
+      "id": "19f1836a-06e5-4521-bf39-30316bbaee9e",
+      "name": "Update Score and Index1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-5-nano"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -384,
+        2240
+      ],
+      "id": "f360ac45-6614-40bd-a76b-cf1f36644012",
+      "name": "5-nano1",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -48,
+        2448
+      ],
+      "id": "2da21125-c5c4-4f5e-8259-ed74577428b5",
+      "name": "Embeddings-3-small1",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n    \"q\": \"Question text here?\",\n    \"options\": [\"Option A\", \"Option B\", \"Option C\", \"Option D\"],\n    \"correct\": \"Option A - answer\"\n  }"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        2240
+      ],
+      "id": "b38a3d77-1685-4817-88c9-aa94d44322be",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-nano",
+          "mode": "list",
+          "cachedResultName": "gpt-5-nano"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1392,
+        3184
+      ],
+      "id": "8a140595-c073-4501-8e35-768f3ab47490",
+      "name": "5-nano2",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1760,
+        3504
+      ],
+      "id": "247f08d1-a44d-4476-b19d-f2efba76c38c",
+      "name": "Embeddings-3-small2",
+      "credentials": {
+        "openAiApi": {
+          "id": "NAOwJrs2KEkpCbJ4",
+          "name": "OpenAi_NL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $('Webhook').item.json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        432,
+        2016
+      ],
+      "id": "e546d69c-6b3f-4162-9da0-35bde35bfc78",
+      "name": "Find user",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        704,
+        2016
+      ],
+      "id": "8f878abd-a370-4818-a734-b50c3276aca8",
+      "name": "Quiz Exists?",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        1008
+      ],
+      "id": "9be89203-7575-4b91-8ef2-dc21c0460789",
+      "name": "Fetch User State6",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "current_step",
+              "fieldValue": "={{ $('Webhook').item.json.body.topicIndex }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        1264
+      ],
+      "id": "a33fc366-6f66-4b13-8e9b-4888575b49de",
+      "name": "Fetch User State8",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -496,
+        2896
+      ],
+      "id": "739d5489-6d0f-4bbf-857f-d6190e0b44ae",
+      "name": "Fetch User State7",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "active_quizzes",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        3184
+      ],
+      "id": "0ce8ef3b-338b-45a7-9b17-8278d85ce4be",
+      "name": "Fetch User State9",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "41454d79-0cd2-45ab-98f6-a31361189b4b",
+              "name": "Congrats",
+              "value": "=*Congratulations* 🎊   You have successfully completed the Module 1 training.  Your score - *{{ $json.score_percentage }}%* ({{ $json.score }}/{{ $json.current_q_index }} correct)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        2576
+      ],
+      "id": "a97a320d-c23f-467f-85fc-b22629fd2177",
+      "name": "Congrats"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "91c83250-0cef-42d9-98e0-a306db2710c8",
+              "name": "random_number",
+              "value": "={{ Math.floor(Math.random() * 10000) + 1 }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        304
+      ],
+      "id": "d4fbd622-2d61-4e07-bf8d-a6e97e2963d5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $('Fetch User State1').item.json.email }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        304
+      ],
+      "id": "5220696f-0ee0-4434-8516-846b3f6b4016",
+      "name": "Update user id",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "onboarding_progress",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "user_id",
+              "fieldValue": "={{ $json.random_number }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        832,
+        304
+      ],
+      "id": "3575539f-3905-489d-a004-bf393719e3b3",
+      "name": "Create onboarding",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ $('Webhook').item.json.body.email }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "role",
+              "fieldValue": "={{ $('Webhook').item.json.body.role }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        928,
+        528
+      ],
+      "id": "6d2bd17a-d7af-4d02-81ec-f4d672bb458c",
+      "name": "Update role",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        384,
+        1376
+      ],
+      "id": "98be79eb-ce0a-4a23-b6b6-555199e9771d",
+      "name": "Fetch User State10",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        608,
+        1376
+      ],
+      "id": "69175d18-75cc-40d6-81f1-f172ad8681f2",
+      "name": "Fetch User State11",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.role }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "9edb030b-b316-42b0-b623-56f251a7b2d0"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "role_saved"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dd5b758a-0775-427c-8e21-93de2ec9e40f",
+                    "leftValue": "={{ $json.role }}",
+                    "rightValue": "role-empty",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "role_empty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        1376
+      ],
+      "id": "dc392c55-2415-44e3-bd3f-85bf84a27af7",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "121bfeb9-42d9-4ee3-bcc8-0d5d4f182dbe",
+              "name": "role_saved",
+              "value": "The role has been updated to database.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1136,
+        1392
+      ],
+      "id": "714dc38f-ed6c-460a-9bcc-e93d456b707f",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "tableId": "employees",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "keyValue": "={{ $json.body.email }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        656,
+        528
+      ],
+      "id": "31b0e289-8759-4516-818b-1be272d2cbff",
+      "name": "Fetch User State12",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "onboarding_progress",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "user_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.user_id }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "current_module",
+              "fieldValue": "=1"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        304
+      ],
+      "id": "f8b5dbd0-18db-4be6-8b98-af26a86fa0f7",
+      "name": "Update module",
+      "credentials": {
+        "supabaseApi": {
+          "id": "qivJRXJ3mSl7v0j4",
+          "name": "Supabase Nebula"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "viewable-tanesha-preparatively.ngrok-free.dev",
+            "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+            "content-length": "71",
+            "accept": "*/*",
+            "accept-encoding": "gzip, deflate, br, zstd",
+            "accept-language": "en-US,en;q=0.9",
+            "content-type": "application/json",
+            "origin": "http://localhost:3000",
+            "priority": "u=1, i",
+            "referer": "http://localhost:3000/",
+            "sec-ch-ua": "\"Not(A:Brand\";v=\"8\", \"Chromium\";v=\"144\", \"Google Chrome\";v=\"144\"",
+            "sec-ch-ua-mobile": "?0",
+            "sec-ch-ua-platform": "\"Windows\"",
+            "sec-fetch-dest": "empty",
+            "sec-fetch-mode": "cors",
+            "sec-fetch-site": "cross-site",
+            "x-forwarded-for": "2401:4900:8fdc:5911:7da8:997:42a5:a259",
+            "x-forwarded-host": "viewable-tanesha-preparatively.ngrok-free.dev",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "action": "save_role",
+            "email": "tejaswini@nebula.in",
+            "role": "Developer"
+          },
+          "webhookUrl": "https://viewable-tanesha-preparatively.ngrok-free.dev/webhook/nebula-onboarding-antigravity",
+          "executionMode": "production"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Fetch User State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State12",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiz Creator_b",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch User State7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State": {
+      "main": [
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "permission",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "permission1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "permission": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "permission1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State1": {
+      "main": [
+        [
+          {
+            "node": "Fetch User State2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State2": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "user id",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State4": {
+      "main": [
+        [
+          {
+            "node": "Fetch User State5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State5": {
+      "main": [
+        [
+          {
+            "node": "Gen Content from Topic1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "user id": {
+      "main": [
+        [
+          {
+            "node": "Get many rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update module",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many rows": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "Gen Content from Topic1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5-nano": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Gen Content from Topic1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings-3-small": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Gen Content from Topic1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gen Content from Topic1": {
+      "main": [
+        [
+          {
+            "node": "Update Learning Topic Index2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Learning Topics1": {
+      "main": [
+        [
+          {
+            "node": "Pick Current Topic1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Learning Topic Index2": {
+      "main": [
+        [
+          {
+            "node": "Get Topic Index1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Topic Index1": {
+      "main": [
+        [
+          {
+            "node": "Fetch Learning Topics1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Learning Done?1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Learning Done1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Current Topic1": {
+      "main": [
+        [
+          {
+            "node": "Learning Done?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Quiz Creator_b",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Quiz Creator_b",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Answer": {
+      "main": [
+        [
+          {
+            "node": "Answer check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer check": {
+      "main": [
+        [
+          {
+            "node": "Increment Score and Index",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Increment Question index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Status": {
+      "main": [
+        [
+          {
+            "node": "Verify Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Score and Index": {
+      "main": [
+        [
+          {
+            "node": "Update Score and Index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Question index": {
+      "main": [
+        [
+          {
+            "node": "Update Current Q Index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Score and Index": {
+      "main": [
+        [
+          {
+            "node": "Questions Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Current Q Index": {
+      "main": [
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Questions Count": {
+      "main": [
+        [
+          {
+            "node": "Fetch Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Score": {
+      "main": [
+        [
+          {
+            "node": "Score Percentage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Percentage": {
+      "main": [
+        [
+          {
+            "node": "Congrats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User Exists?1": {
+      "main": [
+        [
+          {
+            "node": "Save Quiz to DB_b",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create User1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create User1": {
+      "main": [
+        [
+          {
+            "node": "Save Quiz to DB_b",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quiz Creator_a": {
+      "main": [
+        [
+          {
+            "node": "Format Q&A output_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quiz Creator_b": {
+      "main": [
+        [
+          {
+            "node": "Format Q&A output_b",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Q&A output_a": {
+      "main": [
+        [
+          {
+            "node": "Save Quiz to DB_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Quiz to DB_a": {
+      "main": [
+        [
+          {
+            "node": "Format Question_a",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Question_a": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Q&A output_b": {
+      "main": [
+        [
+          {
+            "node": "Find user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Quiz to DB_b": {
+      "main": [
+        [
+          {
+            "node": "Format Question_b",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Question_b": {
+      "main": [
+        [
+          {
+            "node": "Update Score and Index1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5-nano1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Quiz Creator_b",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings-3-small1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store2",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Quiz Creator_b",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5-nano2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Quiz Creator_a",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings-3-small2": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find user": {
+      "main": [
+        [
+          {
+            "node": "Quiz Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quiz Exists?": {
+      "main": [
+        [
+          {
+            "node": "User Exists?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State6": {
+      "main": [
+        [
+          {
+            "node": "Fetch User State8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State7": {
+      "main": [
+        [
+          {
+            "node": "Fetch User State9",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Congrats": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create onboarding": {
+      "main": [
+        [
+          {
+            "node": "user id",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update user id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State10": {
+      "main": [
+        [
+          {
+            "node": "Fetch User State11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State11": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch User State12": {
+      "main": [
+        [
+          {
+            "node": "Update role",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update role": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "7b9f2e5a-67be-499c-9f76-f25d16ec2808",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "40006a308773b999bccaa2c51bb207b1dc7946b90b0f59cfda7f35a7f387afad"
+  },
+  "id": "khpIOn3X4sZyCji4",
+  "tags": []
+}
